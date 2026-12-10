@@ -106,7 +106,7 @@ function layout({ title, description, url, body, crumbs = [], wide = false, js }
   </details>
   <header class="site-header">
     <div class="header-inner">
-      <a class="brand" href="/" aria-label="${SITE}: all guides"><span>${SITE}</span></a>
+      <a class="brand mini-brand mini-brand--compact" href="/" aria-label="${SITE}: all guides" title="All guides"><img class="mini-brand-icon" src="/icons/icon.v2.svg" alt="" width="28" height="28"><span class="mini-brand-name">${SITE}</span></a>
       <button type="button" class="search-open" data-search-open aria-label="Search all guides">
         <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>
         <span>Search all guides</span><kbd>/</kbd>

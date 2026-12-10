@@ -1,10 +1,14 @@
 // Extra smoke checks for Scout: a guide page renders with its side
 // navigation, search finds pages, the phone menu opens, and the app switcher
-// sits in the top-right corner with no logo or GitHub link in the header.
+// sits in the top-right corner, and the Scout icon + name link to all guides
+// (no GitHub link in the header).
 export default async function (page, { name, colorScheme, fail }) {
   const apps = await page.locator('.mini-apps > summary').boundingBox();
   if (!apps || Math.round(apps.y) !== 4 || Math.round(page.viewportSize().width - apps.x - apps.width) !== 8) fail(`app switcher is not in the top-right corner (${JSON.stringify(apps)})`);
-  if (await page.locator('.brand svg').count()) fail('the logo next to the name should be gone');
+  const icon = page.locator('.brand img.mini-brand-icon');
+  if (!(await icon.isVisible())) fail('the Scout icon is not shown beside the name');
+  else if (!(await icon.evaluate((img) => img.complete && img.naturalWidth > 0))) fail('the Scout icon did not load');
+  if ((await page.locator('.brand').getAttribute('href')) !== '/') fail('the Scout icon + name should link to all guides');
   if (await page.locator('a[href*="github.com/adriankylam"]').count()) fail('the page still links to the GitHub repo');
   if (colorScheme !== 'light') return;
   const base = page.url().replace(/\/$/, '');
