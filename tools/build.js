@@ -84,9 +84,9 @@ function layout({ title, description, url, body, crumbs = [], wide = false, js }
   <meta property="og:type" content="website">
   <meta property="og:url" content="${ORIGIN}${url}">
   <link rel="canonical" href="${ORIGIN}${url}">
-  <link rel="icon" href="/icons/icon.v1.svg" type="image/svg+xml">
-  <link rel="icon" href="/icons/icon-32.v1.png" sizes="32x32">
-  <link rel="apple-touch-icon" href="/icons/apple-touch-icon.v1.png">
+  <link rel="icon" href="/icons/icon.v2.svg" type="image/svg+xml">
+  <link rel="icon" href="/icons/icon-32.v2.png" sizes="32x32">
+  <link rel="apple-touch-icon" href="/icons/apple-touch-icon.v2.png">
   <link rel="stylesheet" href="https://adrianlam.com/shared/1/mini.css">
   <script src="/shared/mini.1.2.0.js"></script>
   <link rel="stylesheet" href="${css}">
