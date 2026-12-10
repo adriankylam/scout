@@ -93,22 +93,15 @@ function layout({ title, description, url, body, crumbs = [], wide = false, js }
 </head>
 <body>
   <a class="sr-only" href="#main">Skip to content</a>
-  <div class="mini-bar">
-    <nav class="mini-crumbs" aria-label="Site">
-      <a class="mini-home" href="https://adrianlam.com/"><span class="mini-mark" aria-hidden="true"></span>adrianlam.com</a>
-      <span class="mini-sep" aria-hidden="true">/</span>
-      <span class="mini-app">${SITE}</span>
-    </nav>
-    <div class="mini-tools">
-      <button class="mini-keys" type="button" data-mini-help aria-label="Keyboard shortcuts" title="Keyboard shortcuts (?)">?</button>
-      ${THEME_BTN}
-    </div>
-  </div>
   <details class="mini-apps mini-apps--corner">
     <summary aria-label="Apps" title="Apps"><svg viewBox="0 0 18 18" aria-hidden="true" focusable="false"><circle cx="3" cy="3" r="1.8"/><circle cx="9" cy="3" r="1.8"/><circle cx="15" cy="3" r="1.8"/><circle cx="3" cy="9" r="1.8"/><circle cx="9" cy="9" r="1.8"/><circle cx="15" cy="9" r="1.8"/><circle cx="3" cy="15" r="1.8"/><circle cx="9" cy="15" r="1.8"/><circle cx="15" cy="15" r="1.8"/></svg></summary>
     <div class="mini-apps-menu">
       <iframe src="https://adrianlam.com/apps/" title="Apps" loading="lazy" referrerpolicy="no-referrer" sandbox="allow-scripts allow-top-navigation-by-user-activation allow-popups allow-popups-to-escape-sandbox"></iframe>
       <p class="mini-apps-offline">You're offline. The app list needs a connection.</p>
+      <div class="mini-apps-tools">
+        ${THEME_BTN}
+        <button class="mini-keys" type="button" data-mini-help aria-label="Keyboard shortcuts" title="Keyboard shortcuts (?)">?</button>
+      </div>
     </div>
   </details>
   <header class="site-header">

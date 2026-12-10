@@ -288,6 +288,12 @@ main { flex: 1; width: 100%; max-width: 1200px; margin: 0 auto; padding: 28px 20
 
 /* ---------- narrower screens ---------- */
 
+/* With no site bar, the app switcher sits over the top-right corner of this
+   header; keep the header's contents clear of it wherever they reach it. */
+@media (max-width: 1310px) {
+  .header-inner { padding-right: calc(56px + env(safe-area-inset-right)); }
+}
+
 @media (max-width: 1180px) {
   .doc, .doc:not(:has(.toc)) { grid-template-columns: 240px minmax(0, 1fr); }
   .toc { display: none; }
