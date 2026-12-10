@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://scout.adrianlam.com/sitemap.xml
