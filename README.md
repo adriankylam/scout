@@ -24,7 +24,7 @@ highlighting, and `[` / `]` for the previous and next page.
 | `tools/build.js` | Builds `public/` from `content/` and `src/`: every page, the home page, a page per source, search data, sitemap |
 | `tools/check.js` | Checks every link, image and #anchor in `public/` |
 | `public/` | The site, committed, served by Workers static assets (`wrangler.jsonc`) |
-| `public/shared/` | The shared mini-apps bar and theme, copied from the shared template; don't edit here |
+| `public/shared/` | The shared mini-apps script (site bar, theme, `?` dialog, app switcher), copied from the shared template; don't edit here. The shared stylesheet is the live one at `https://adrianlam.com/shared/1/mini.css` |
 
 ## Updating the 18F guides
 
