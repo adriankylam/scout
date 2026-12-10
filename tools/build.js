@@ -173,7 +173,11 @@ for (const s of sources) {
     for (const p of inGuide) {
       const i = flat.findIndex((n) => n.url === p.url);
       const prev = i > 0 ? flat[i - 1] : null; const next = i >= 0 && i < flat.length - 1 ? flat[i + 1] : null;
-      const toc = p.headings.filter((h) => h.level === 2);
+      // On-page outline: the h2s, or the h2s and h3s on pages with only a few
+      // h2s, so most pages get one on wide screens.
+      const h2s = p.headings.filter((h) => h.level === 2);
+      const toc = h2s.length > 2 ? h2s : p.headings.filter((h) => h.level === 2 || h.level === 3);
+      const tocItems = toc.map((h) => `<li${h.level === 3 ? ' class="sub"' : ''}><a href="#${esc(h.id)}">${esc(h.text)}</a></li>`).join('');
       const isHome = p.url === g.url;
       const body = `<div class="doc">
       <aside class="side" id="side" aria-label="${esc(g.title)} pages">
@@ -183,7 +187,7 @@ for (const s of sources) {
       <article class="page">
         <p class="eyebrow">${esc(s.name)} · ${esc(g.title)}</p>
         <h1>${esc(isHome && /^(introduction|home|about this guide)$/i.test(p.title) ? g.title : p.title)}</h1>
-        ${toc.length > 2 ? `<details class="toc-inline"><summary>On this page</summary><ul>${toc.map((h) => `<li><a href="#${esc(h.id)}">${esc(h.text)}</a></li>`).join('')}</ul></details>` : ''}
+        ${toc.length > 2 ? `<details class="toc-inline"><summary>On this page</summary><ul>${tocItems}</ul></details>` : ''}
         <div class="prose">${p.html}</div>
         <nav class="pager" aria-label="Previous and next page">
           ${prev ? `<a class="prev" href="${prev.url}" rel="prev"><span>Previous</span>${esc(prev.title)}</a>` : '<span></span>'}
@@ -191,7 +195,7 @@ for (const s of sources) {
         </nav>
         ${credit(s, '')}
       </article>
-      ${toc.length > 2 ? `<nav class="toc" aria-label="On this page"><p>On this page</p><ul>${toc.map((h) => `<li><a href="#${esc(h.id)}">${esc(h.text)}</a></li>`).join('')}</ul></nav>` : ''}
+      ${toc.length > 2 ? `<nav class="toc" aria-label="On this page"><p>On this page</p><ul>${tocItems}</ul></nav>` : ''}
     </div>`;
       const description = (p.text.slice(0, 180).replace(/\s\S*$/, '') + '…');
       put(p.url.slice(1) + 'index.html', withSearch(layout({
