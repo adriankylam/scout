@@ -1,59 +1,36 @@
-/* Scout styles: Tricks' palette and header, plus a reading layout. Plain CSS, no build step. */
+/* Scout styles: the shared mini-apps palette (same as Kibble and Latchkey) plus a reading layout. Plain CSS, no build step.
+   Base colours come from the shared template's --mini-* tokens, so light, dark and system follow it exactly. */
 :root {
-  color-scheme: light;
-  --bg: #f5f4ef;
-  --surface: #ffffff;
-  --surface-2: #eeece5;
-  --ink: #1b1c20;
-  --muted: #5d6066;
-  --line: #dcd9cf;
-  --accent: #1d7f45;
-  --accent-strong: #166437;
-  --accent-ink: #ffffff;
-  --accent-soft: #e2f1e6;
+  --bg: var(--mini-bg);
+  --surface: var(--mini-surface);
+  --surface-2: var(--mini-surface-2);
+  --ink: var(--mini-text);
+  --muted: var(--mini-muted);
+  --line: var(--mini-line);
+  --accent: var(--mini-accent);
+  --accent-strong: var(--mini-accent-hover);
+  --accent-ink: var(--mini-accent-text);
+  --shadow: var(--mini-shadow);
+  --radius: var(--mini-radius);
+  --font: var(--mini-font);
+  --mono: ui-monospace, "SF Mono", "Cascadia Code", "JetBrains Mono", Menlo, Consolas, "Liberation Mono", monospace;
+  /* Scout's own colours, which the template doesn't have. */
+  --accent-soft: #e7eefb;
   --warn: #9a5b00;
   --error: #b42318;
-  --shadow: 0 1px 2px rgb(0 0 0 / 0.05), 0 4px 16px rgb(0 0 0 / 0.06);
-
-
-  --radius: 12px;
-  --font: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-  --mono: ui-monospace, "SF Mono", "Cascadia Code", "JetBrains Mono", Menlo, Consolas, "Liberation Mono", monospace;
 }
 
 :root[data-theme="dark"] {
-  color-scheme: dark;
-  --bg: #0f1114;
-  --surface: #171a1f;
-  --surface-2: #20242b;
-  --ink: #e8e6e1;
-  --muted: #9aa0a8;
-  --line: #2b3038;
-  --accent: #4cc27a;
-  --accent-strong: #6fd596;
-  --accent-ink: #0b1a10;
-  --accent-soft: #15301f;
+  --accent-soft: #1d2a42;
   --warn: #e0a84a;
   --error: #ff7a6b;
-  --shadow: 0 1px 2px rgb(0 0 0 / 0.4), 0 4px 18px rgb(0 0 0 / 0.35);
 }
 
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    color-scheme: dark;
-    --bg: #0f1114;
-    --surface: #171a1f;
-    --surface-2: #20242b;
-    --ink: #e8e6e1;
-    --muted: #9aa0a8;
-    --line: #2b3038;
-    --accent: #4cc27a;
-    --accent-strong: #6fd596;
-    --accent-ink: #0b1a10;
-    --accent-soft: #15301f;
+    --accent-soft: #1d2a42;
     --warn: #e0a84a;
     --error: #ff7a6b;
-    --shadow: 0 1px 2px rgb(0 0 0 / 0.4), 0 4px 18px rgb(0 0 0 / 0.35);
   }
 }
 
@@ -89,22 +66,6 @@ kbd {
 button { font: inherit; color: inherit; }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-
-/* ---------- shared site bar ---------- */
-
-/* Paint the shared bar and shortcuts dialog in the site's own palette. The extra
-   :root selectors outweigh the shared file's light/dark token blocks. */
-:root:root:root {
-  --mini-bg: var(--bg);
-  --mini-surface: var(--surface);
-  --mini-surface-2: var(--surface-2);
-  --mini-text: var(--ink);
-  --mini-muted: var(--muted);
-  --mini-line: var(--line);
-  --mini-accent: var(--accent);
-  --mini-accent-hover: var(--accent-strong);
-  --mini-accent-text: var(--accent-ink);
-}
 
 /* ---------- header ---------- */
 
@@ -230,6 +191,7 @@ main { flex: 1; width: 100%; max-width: 1200px; margin: 0 auto; padding: 28px 20
 .source-head h2 a:hover { color: var(--accent); }
 .source-head p { margin: 0 0 16px; color: var(--muted); max-width: 70ch; }
 
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); }
 .cards { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 14px; }
 .card.guide { display: flex; flex-direction: column; gap: 6px; height: 100%; padding: 16px 18px; color: var(--ink); text-decoration: none; transition: border-color 0.15s, transform 0.15s; }
 .card.guide:hover { border-color: var(--accent); transform: translateY(-1px); color: var(--ink); }
