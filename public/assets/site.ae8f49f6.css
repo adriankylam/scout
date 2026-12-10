@@ -312,7 +312,7 @@ main { flex: 1; width: 100%; max-width: 1200px; margin: 0 auto; padding: 28px 20
 @media (max-width: 640px) {
   /* room on the right for the app switcher in the top-right corner */
   .header-inner { gap: 10px; padding: 0 calc(52px + env(safe-area-inset-right)) 0 14px; }
-  .brand { display: none; }
+  /* The icon alone (.mini-brand--compact hides the name on phones). */
   .search-open { margin-left: 0; }
   .search-open kbd { display: none; }
   main { padding: 20px 16px 40px; }
