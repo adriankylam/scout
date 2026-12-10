@@ -58,7 +58,7 @@ const css = asset('site.css', fs.readFileSync(path.join(ROOT, 'src', 'site.css')
 const pages = []; // every page, for search and the sitemap
 for (const s of sources) for (const p of s.pages.values()) pages.push({ s, p });
 
-const ICON = '<svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#16181d"/><path d="M14 18c7-3 13-2 18 3v27c-5-5-11-6-18-3z" fill="#4cc27a"/><path d="M50 18c-7-3-13-2-18 3v27c5-5 11-6 18-3z" fill="#e7e5df"/></svg>';
+const ICON = '<svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#16181d"/><path d="M14 18c7-3 13-2 18 3v27c-5-5-11-6-18-3z" fill="#6b9bf0"/><path d="M50 18c-7-3-13-2-18 3v27c5-5 11-6 18-3z" fill="#e7e5df"/></svg>';
 const THEME_BTN = `<button class="mini-theme" type="button" data-mini-theme data-mode="system" aria-label="Theme: System" title="Theme">
         <svg data-icon="system" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path class="mini-fill" d="M12 3.5a8.5 8.5 0 0 1 0 17z"/></svg>
         <svg data-icon="light" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M4.6 4.6l1.4 1.4M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4 6 18M18 6l1.4-1.4"/></svg>

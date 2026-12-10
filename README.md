@@ -1,7 +1,8 @@
 # Scout
 
 A library of good public-domain handbooks, easy to read and search, in the same
-style as [Tricks](https://tricks.adrianlam.com). Live at
+style as the other mini-apps ([Kibble](https://kibble.adrianlam.com),
+[Latchkey](https://keys.adrianlam.com)). Live at
 [scout.adrianlam.com](https://scout.adrianlam.com).
 
 It starts with the [18F Guides](https://github.com/18F/guides): accessibility,
@@ -20,7 +21,7 @@ highlighting, and `[` / `]` for the previous and next page.
 | `sources/<id>/import.js` | One importer per source of guides. It turns the source into `content/<id>/` |
 | `content/<id>/source.json` | The source: name, publisher, licence, and each guide with its navigation |
 | `content/<id>/pages/*.json` | One file per page: title, headings, plain text (for search) and clean HTML |
-| `src/site.css`, `src/site.js` | The look (Tricks' palette and header) and the small script |
+| `src/site.css`, `src/site.js` | The look (the shared mini-apps palette, plus the reading layout) and the small script |
 | `tools/build.js` | Builds `public/` from `content/` and `src/`: every page, the home page, a page per source, search data, sitemap |
 | `tools/check.js` | Checks every link, image and #anchor in `public/` |
 | `public/` | The site, committed, served by Workers static assets (`wrangler.jsonc`) |
