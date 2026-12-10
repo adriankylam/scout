@@ -90,8 +90,8 @@ function layout({ title, description, url, body, crumbs = [], wide = false, js }
   <link rel="icon" href="/icons/icon.v2.svg" type="image/svg+xml">
   <link rel="icon" href="/icons/icon-32.v2.png" sizes="32x32">
   <link rel="apple-touch-icon" href="/icons/apple-touch-icon.v2.png">
-  <link rel="stylesheet" href="/shared/mini.1.1.0.css">
-  <script src="/shared/mini.1.1.0.js"></script>
+  <link rel="stylesheet" href="https://adrianlam.com/shared/1/mini.css">
+  <script src="/shared/mini.1.2.0.js"></script>
   <link rel="stylesheet" href="${css}">
 </head>
 <body>
