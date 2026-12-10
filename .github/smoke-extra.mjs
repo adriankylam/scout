@@ -1,6 +1,11 @@
 // Extra smoke checks for Scout: a guide page renders with its side
-// navigation, search finds pages, and the phone menu opens.
+// navigation, search finds pages, the phone menu opens, and the app switcher
+// sits in the top-right corner with no logo or GitHub link in the header.
 export default async function (page, { name, colorScheme, fail }) {
+  const apps = await page.locator('.mini-apps > summary').boundingBox();
+  if (!apps || Math.round(apps.y) !== 4 || Math.round(page.viewportSize().width - apps.x - apps.width) !== 8) fail(`app switcher is not in the top-right corner (${JSON.stringify(apps)})`);
+  if (await page.locator('.brand svg').count()) fail('the logo next to the name should be gone');
+  if (await page.locator('a[href*="github.com/adriankylam"]').count()) fail('the page still links to the GitHub repo');
   if (colorScheme !== 'light') return;
   const base = page.url().replace(/\/$/, '');
   await page.goto(base + '/18f/content-guide/our-style/active-voice/', { waitUntil: 'networkidle' });
