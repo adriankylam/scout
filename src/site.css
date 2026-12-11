@@ -327,3 +327,7 @@ main { flex: 1; width: 100%; max-width: 1200px; margin: 0 auto; padding: 28px 20
   .doc { display: block; }
   .prose a[target="_blank"]::after { content: none; }
 }
+
+/* The app switcher (shared stylesheet) sits on the same centre line as the
+   Scout icon: the middle of the 58px header, on phones too. */
+:root { --app-icon-mid: 29px; }
