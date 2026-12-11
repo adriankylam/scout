@@ -121,8 +121,9 @@ function layout({ title, description, url, body, crumbs = [], wide = false, js }
     </div>
   </header>
   <main id="main" tabindex="-1" class="${wide ? 'wide' : ''}">
-    ${crumbHtml}
-    ${body}
+    ${body.startsWith('<div class="doc">') ? body.replace('<div class="doc">', `<div class="doc">
+    ${crumbHtml}`) : `${crumbHtml}
+    ${body}`}
   </main>
   <footer class="site-foot">
     <p>${SITE} keeps useful public-domain handbooks easy to read and search. It is an independent copy, not affiliated with or endorsed by the authors of any guide.</p>
