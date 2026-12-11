@@ -1,12 +1,22 @@
-# Asset names carry a content hash (tools/build.js); shared files and icons carry a version.
-/assets/*
-  Cache-Control: public, max-age=31536000, immutable
-/shared/*
-  Cache-Control: public, max-age=31536000, immutable
-/icons/*
-  Cache-Control: public, max-age=31536000, immutable
-
+# Every response: base headers and the CSP. The only outside host is adrianlam.com
+# (shared stylesheet, app switcher, page-view stats); guide images may come from any
+# https address. Pages are revalidated on every visit and sent with no-transform, so
+# Cloudflare doesn't inject its own Web Analytics script (the CSP would block it; the
+# shared beacon is the only analytics).
 /*
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
-  Content-Security-Policy: default-src 'self'; img-src 'self' https: data:; style-src 'self' https://adrianlam.com; frame-src https://adrianlam.com; script-src 'self' https://static.cloudflareinsights.com; connect-src 'self' https://adrianlam.com https://cloudflareinsights.com; frame-ancestors 'none'; base-uri 'self'; form-action 'none'
+  Content-Security-Policy: default-src 'self'; img-src 'self' https: data:; style-src 'self' https://adrianlam.com; frame-src https://adrianlam.com; script-src 'self'; connect-src 'self' https://adrianlam.com; object-src 'none'; frame-ancestors 'none'; base-uri 'self'; form-action 'none'
+  Cache-Control: no-cache, no-transform
+
+# Asset names carry a content hash (tools/build.js); shared files and icons carry a
+# version. These replace the page Cache-Control above ("!" removes it first).
+/assets/*
+  ! Cache-Control
+  Cache-Control: public, max-age=31536000, immutable
+/shared/*
+  ! Cache-Control
+  Cache-Control: public, max-age=31536000, immutable
+/icons/*
+  ! Cache-Control
+  Cache-Control: public, max-age=31536000, immutable
