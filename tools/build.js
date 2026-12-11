@@ -89,7 +89,7 @@ function layout({ title, description, url, body, crumbs = [], wide = false, js }
   <link rel="apple-touch-icon" href="/icons/apple-touch-icon.v2.png">
   <link rel="stylesheet" href="https://adrianlam.com/shared/1/mini.css">
   <script src="/shared/mini.1.2.0.js"></script>
-  <script src="/shared/mini-stats.1.0.0.js" defer></script>
+  <script src="/shared/mini-stats.1.2.0.js" defer></script>
   <link rel="stylesheet" href="${css}">
 </head>
 <body>
