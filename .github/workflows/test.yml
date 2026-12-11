@@ -29,6 +29,8 @@ jobs:
         run: |
           node tools/build.js --check
           node tools/check.js
+      - name: Wrangler dry run (Workers Builds only builds main)
+        run: npx --yes wrangler@4 deploy --dry-run --outdir /tmp/dry
       - name: Smoke test in Chrome
         run: |
           npm install --no-save --no-package-lock --ignore-scripts playwright-core@1.65

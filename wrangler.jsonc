@@ -2,10 +2,11 @@
 // by `node tools/build.js` and committed, so Workers Builds needs no build step.
 {
   "name": "scout",
-  "compatibility_date": "2026-12-01",
+  "compatibility_date": "2026-12-09",
   // Serve only on the custom domain: no *.workers.dev address or preview URLs.
   "workers_dev": false,
   "preview_urls": false,
+  "routes": [{ "pattern": "scout.adrianlam.com", "custom_domain": true }],
   "assets": {
     "directory": "./public",
     "not_found_handling": "404-page",
