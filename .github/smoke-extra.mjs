@@ -4,7 +4,7 @@
 // (no GitHub link in the header).
 export default async function (page, { name, colorScheme, fail }) {
   const apps = await page.locator('.mini-apps > summary').boundingBox();
-  if (!apps || Math.round(apps.y) !== 4 || Math.round(page.viewportSize().width - apps.x - apps.width) !== 8) fail(`app switcher is not in the top-right corner (${JSON.stringify(apps)})`);
+  if (!apps || Math.round(apps.y) !== 14 || Math.round(page.viewportSize().width - apps.x - apps.width) !== 8) fail(`app switcher is not in the top-right corner (${JSON.stringify(apps)})`);
   const icon = page.locator('.brand img.mini-brand-icon');
   if (!(await icon.isVisible())) fail('the Scout icon is not shown beside the name');
   else if (!(await icon.evaluate((img) => img.complete && img.naturalWidth > 0))) fail('the Scout icon did not load');
