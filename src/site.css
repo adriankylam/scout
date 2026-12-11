@@ -82,7 +82,6 @@ button { font: inherit; color: inherit; }
   max-width: 1200px;
   margin: 0 auto;
   padding: 0 20px;
-  height: 58px;
   display: flex;
   align-items: center;
   gap: 18px;
@@ -90,10 +89,7 @@ button { font: inherit; color: inherit; }
 .brand {
   display: flex;
   align-items: center;
-  gap: 10px;
-  font-weight: 700;
-  font-size: 1.1rem;
-  letter-spacing: -0.01em;
+  gap: 8px;
   color: var(--ink);
   text-decoration: none;
 }
@@ -125,8 +121,8 @@ button { font: inherit; color: inherit; }
 /* ---------- layout ---------- */
 
 main { flex: 1; width: 100%; max-width: 1200px; margin: 0 auto; padding: 28px 20px 48px; }
-/* Wider screens have the shared site bar's theme button; phones keep this one. */
-@media (min-width: 641px) { #theme-toggle { display: none; } }
+/* The theme button lives in the app switcher's menu, so the header doesn't repeat it. */
+#theme-toggle { display: none; }
 
 .btn {
   display: inline-flex; align-items: center; gap: 6px;
@@ -304,19 +300,18 @@ main { flex: 1; width: 100%; max-width: 1200px; margin: 0 auto; padding: 28px 20
 @media (max-width: 860px) {
   .doc, .doc:not(:has(.toc)) { display: block; }
   .menu-btn:not([hidden]) { display: inline-grid; }
-  .side { position: fixed; top: 58px; left: 0; bottom: 0; width: min(330px, 86vw); max-height: none; z-index: 30; background: var(--bg); border-right: 1px solid var(--line); padding: 14px 10px 30px; transform: translateX(-102%); transition: transform 0.2s ease; box-shadow: var(--shadow); }
+  .side { position: fixed; top: calc(57px + env(safe-area-inset-top, 0px)); left: 0; bottom: 0; width: min(330px, 86vw); max-height: none; z-index: 30; background: var(--bg); border-right: 1px solid var(--line); padding: 14px 10px 30px; transform: translateX(-102%); transition: transform 0.2s ease; box-shadow: var(--shadow); }
   body.menu-open .side { transform: none; }
-  body.menu-open::after { content: ""; position: fixed; inset: 58px 0 0; background: rgb(0 0 0 / 0.3); z-index: 25; }
+  body.menu-open::after { content: ""; position: fixed; inset: calc(57px + env(safe-area-inset-top, 0px)) 0 0; background: rgb(0 0 0 / 0.3); z-index: 25; }
   .search-open { flex: 1; }
 }
 @media (max-width: 640px) {
   /* room on the right for the app switcher in the top-right corner */
-  .header-inner { gap: 10px; padding: 0 calc(52px + env(safe-area-inset-right)) 0 14px; }
+  .header-inner { gap: 10px; padding: 0 calc(52px + env(safe-area-inset-right)) 0 calc(12px + env(safe-area-inset-left, 0px)); }
   /* The icon alone (.mini-brand--compact hides the name on phones). */
   .search-open { margin-left: 0; }
   .search-open kbd { display: none; }
   main { padding: 20px 16px 40px; }
-  .side { top: 58px; }
   .pager { grid-template-columns: 1fr; }
   .pager .next { grid-column: 1; }
   .prose { font-size: 1rem; }
@@ -328,6 +323,6 @@ main { flex: 1; width: 100%; max-width: 1200px; margin: 0 auto; padding: 28px 20
   .prose a[target="_blank"]::after { content: none; }
 }
 
-/* The app switcher (shared stylesheet) sits on the same centre line as the
-   Scout icon: the middle of the 58px header, on phones too. */
-:root { --app-icon-mid: 29px; }
+/* The header follows the standard every app shares (.mini-head in the shared
+   stylesheet): a 56px row with the icon centred, so the app switcher lines
+   up with it without setting --app-icon-mid. */
