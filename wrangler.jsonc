@@ -2,6 +2,7 @@
 // by `node tools/build.js` and committed, so Workers Builds needs no build step.
 {
   "name": "scout",
+  "observability": { "enabled": true }, // Workers Logs (free tier): lets you investigate misuse
   "compatibility_date": "2026-12-09",
   // Serve only on the custom domain: no *.workers.dev address or preview URLs.
   "workers_dev": false,
